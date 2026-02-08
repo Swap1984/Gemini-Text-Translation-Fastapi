@@ -1,0 +1,32 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+import google.generativeai as genai
+import os
+
+# Set up the generative AI model
+api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    raise RuntimeError("GEMINI_API_KEY environment variable is not set")
+
+genai.configure(api_key=api_key)
+model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+
+# Initialize FastAPI
+app = FastAPI()
+
+# Pydantic model for input validation
+class StoryRequest(BaseModel):
+    Story: str
+
+# POST endpoint for generating a story based on the title
+@app.post("/Summarize")
+async def generate_story(request: StoryRequest):
+    # Get the title from the request
+    Story = request.Story
+    
+    # Generate story using the provided title
+    response = model.generate_content([f"Please summarize the following text:\n\n{Story}"])
+    
+    # Return the generated story as a response
+    return {"Story": Story, "Summmary": response.text}
+

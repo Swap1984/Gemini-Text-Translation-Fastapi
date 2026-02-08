@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+
+# Sensitive files - API keys and secrets
+Gemini_api_key.txt
+.env
+.env.local
+.env.*.local
+
+# Notebook files and references (development only)
+.venv/Reference Notebooks/Practical_App_Building.ipynb
+.venv/Reference Notebooks/Step_by_Step_Creation.ipynb
+.venv/Reference Notebooks/Text_Translation_gemini_fastapi.ipynb
+.venv/Reference Notebooks/LINE_BY_LINE_EXPLANATION.md
+.ipynb_checkpoints/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
